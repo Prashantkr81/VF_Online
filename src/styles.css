@@ -1,0 +1,461 @@
+/* ===============================
+   2026 MODERN FURNITURE BRAND UI
+   Glass • Luxury • Dynamic
+   =============================== */
+
+/* ---------- Theme ---------- */
+:root {
+  --bg-main: #0b0b0b;
+  --bg-soft: #121212;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+
+  --gold: #c9a25d;
+  --gold-soft: #e7c97a;
+
+  --text-main: #ffffff;
+  --text-muted: #b8b8b8;
+
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+/* ---------- Global Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "GRAD" 0;
+  background: radial-gradient(
+      circle at top,
+      rgba(201, 162, 93, 0.12),
+      transparent 40%
+    ),
+    linear-gradient(180deg, #3c2424, #1f2524);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* ---------- Navbar (Glass Premium) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 56px;
+
+  background: rgba(15, 15, 15, 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+}
+
+.navbar h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-main);
+}
+
+.navbar a {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-left: 36px;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  transition: width 0.35s ease;
+}
+
+.navbar a:hover {
+  color: var(--gold-soft);
+  text-shadow: 0 0 14px rgba(201, 162, 93, 0.45);
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 92vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 24px;
+
+  background:
+    radial-gradient(circle at center, rgba(201,162,93,0.18), transparent 45%),
+    linear-gradient(180deg, #0a0a0a, #121212);
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 22px auto 36px;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 16px 42px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+  color: #111;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 35px rgba(201, 162, 93, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 60px rgba(201, 162, 93, 0.6);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 100px 60px;
+}
+
+.section h2 {
+  font-size: 2.4rem;
+  margin-bottom: 50px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 36px;
+}
+
+/* ---------- Product Cards ---------- */
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.06),
+    rgba(255,255,255,0.02)
+  );
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 34px 28px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card h4 {
+  margin: 18px 0 12px;
+  font-size: 1.25rem;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Past Works ---------- */
+.work {
+  padding: 54px 30px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #1b1b1b, #0f0f0f);
+  text-align: center;
+  font-weight: 500;
+  transition: transform 0.35s ease;
+}
+
+.work:hover {
+  transform: scale(1.08);
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.contact-grid form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-grid input,
+.contact-grid textarea {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.contact-grid textarea {
+  min-height: 140px;
+  resize: none;
+}
+
+.contact-grid button {
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+}
+
+.contact-grid iframe {
+  width: 100%;
+  height: 380px;
+  border-radius: var(--radius-xl);
+  border: none;
+  filter: grayscale(0.75) contrast(1.1);
+}
+
+/* ---------- WhatsApp Floating ---------- */
+.whatsapp {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  background: linear-gradient(135deg, #25d366, #1ebe57);
+  color: white;
+  padding: 18px;
+  border-radius: 50%;
+  font-size: 26px;
+  text-decoration: none;
+  box-shadow: 0 15px 50px rgba(37, 211, 102, 0.6);
+  transition: transform 0.3s ease;
+  z-index: 999;
+}
+
+.whatsapp:hover {
+  transform: scale(1.18);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: linear-gradient(180deg, #090909, #050505);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+footer strong {
+  color: var(--text-main);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 18px 24px;
+  }
+
+  .navbar h2 {
+    font-size: 1.5rem;
+  }
+
+  .navbar a {
+    font-size: 0.95rem;
+    margin-left: 18px;
+  }
+
+  .section {
+    padding: 80px 24px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===============================
+   WhatsApp Floating Button
+   Premium + Glass + Motion
+   =============================== */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 999;
+
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #25d366, #1ebe57);
+  box-shadow:
+    0 14px 45px rgba(37, 211, 102, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* WhatsApp Icon */
+.whatsapp-float img {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* Hover Effect */
+.whatsapp-float:hover {
+  transform: scale(1.15);
+  box-shadow:
+    0 22px 65px rgba(37, 211, 102, 0.7),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .whatsapp-float img {
+    width: 30px;
+    height: 30px;
+  }
+}
+/* ===============================
+   Mobile Burger Navbar
+   =============================== */
+
+/* Hide burger on desktop */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.burger span {
+  width: 26px;
+  height: 2.5px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Burger animation */
+.burger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+.burger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Desktop links */
+.nav-links {
+  display: flex;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.mobile-menu a {
+  padding: 18px 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Show menu */
+.mobile-menu.show {
+  max-height: 320px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+  }
+}
